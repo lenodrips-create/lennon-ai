@@ -68,13 +68,13 @@ All three pages share one stylesheet: `assets/legal.css`. For example, to change
 
 ### Hiding the legal links until the pages are ready
 
-In `index.html`, search for `class="legal"` (footer) and `auth-legal` (sign-in screen) and delete those lines. Put them back once the pages are final.
+In `kepler-ai/index.html`, search for `class="legal"` (footer) and `auth-legal` (sign-in screen) and delete those lines. Put them back once the pages are final.
 
 ---
 
 ## 2. Background video pause button
 
-**File:** `index.html`
+**File:** `kepler-ai/index.html`
 
 **What it is:** the small round button at the bottom-right corner that pauses and plays the mountain video. It is needed because accessibility rules say moving backgrounds must be pausable. If someone's device is set to "reduce motion", the video now starts paused.
 
@@ -85,7 +85,7 @@ In `index.html`, search for `class="legal"` (footer) and `auth-legal` (sign-in s
 
 ## 3. Colours
 
-**File:** `index.html` (inside the `<style>` section near the top)
+**File:** `kepler-ai/index.html` (inside the `<style>` section near the top)
 
 | What | Search for | Current |
 |---|---|---|
@@ -100,7 +100,7 @@ To change a colour, replace the code with your own hex value. Very light colours
 
 ## 4. Footer and legal links
 
-**File:** `index.html`, search for `Built by Lennon`
+**File:** `kepler-ai/index.html`, search for `Built by Lennon`
 
 ```html
 <p class="by">Your friendly AI, powered by Groq. Built by Lennon, Kepler Designs</p>
@@ -113,7 +113,7 @@ Edit the words between `>` and `<`. To add a link, copy one `<a href="...">...</
 
 ## 5. Sign-in and chat rules
 
-All in `index.html`:
+All in `kepler-ai/index.html`:
 
 | Rule | Search for | How to change |
 |---|---|---|
@@ -127,7 +127,7 @@ All in `index.html`:
 
 ## 6. Security pins on outside code (SRI)
 
-**File:** `index.html`, lines 12–13
+**File:** `kepler-ai/index.html`, lines 12–13
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"
@@ -187,10 +187,10 @@ On phones the panel fills the screen. Each chat remembers which mode it started 
 |---|---|---|
 | How the AI behaves in code mode (rules, style, output format) | `supabase/functions/lennon-chat/index.ts` | `const codeSystem` |
 | Reply length for code (bigger, so whole files fit) | same file | `const budget` |
-| Heading and placeholder in code mode | `index.html` | `What should Kepler Code build?` |
-| Quick-start prompts in the Tools menu | `index.html` | `const STARTERS` |
-| Card and code-block look | `index.html` | `Kepler Code: reply cards` |
-| Preview panel look, default width | `index.html` | `Kepler Code: preview panel` (`--pv-w`) |
+| Heading and placeholder in code mode | `kepler-ai/index.html` | `What should Kepler Code build?` |
+| Quick-start prompts in the Tools menu | `kepler-ai/index.html` | `const STARTERS` |
+| Card and code-block look | `kepler-ai/index.html` | `Kepler Code: reply cards` |
+| Preview panel look, default width | `kepler-ai/index.html` | `Kepler Code: preview panel` (`--pv-w`) |
 
 After editing the function file, redeploy it (section 7). The `mode` column on the `chats` table (`chat` or `code`) stores each chat's mode.
 
@@ -204,7 +204,7 @@ After editing the function file, redeploy it (section 7). The `mode` column on t
 - **Settings (gear)** has Appearance (light or dark message box), Background video on or off, Default mode, and Account.
 - Hovering a chat shows **…** with **Rename** and **Delete** (click Delete twice to confirm).
 
-**Where to edit** (all in `index.html`):
+**Where to edit** (all in `kepler-ai/index.html`):
 
 | What | Search for |
 |---|---|
@@ -226,7 +226,7 @@ After editing the function file, redeploy it (section 7). The `mode` column on t
   - **Share** opens the phone or computer's share sheet, or copies the text where that isn't available.
   - **More:** **Retry** (latest reply only; asks again and replaces it); **Copy code** and **Copy text without code** when the reply has code; **Open preview** and **Download page** when it built a page.
 
-**Where to edit** (all in `index.html`):
+**Where to edit** (all in `kepler-ai/index.html`):
 
 | What | Search for |
 |---|---|
@@ -248,7 +248,7 @@ After editing the function file, redeploy it (section 7). The `mode` column on t
 
 **Where it's stored:** the `usage` table in Supabase (one row per user per day). Users can read only their own row and can't change it. Two database functions do the counting: `kepler_take_message` and `kepler_refund_message`. The refund function can only be run by the server.
 
-**To change the limit:** change `DAILY_LIMIT = 10` in **both** `supabase/functions/lennon-chat/index.ts` and `index.html`, then redeploy the function.
+**To change the limit:** change `DAILY_LIMIT = 10` in **both** `supabase/functions/lennon-chat/index.ts` and `kepler-ai/index.html`, then redeploy the function.
 
 **To give someone more messages today** (Supabase → SQL editor):
 ```sql

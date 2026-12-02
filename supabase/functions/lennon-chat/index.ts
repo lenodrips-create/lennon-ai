@@ -6,6 +6,10 @@ const SITE_USER_ID = "bcc3fd7f-0dd5-4dc6-a635-36112d335015";
 
 const ALLOWED_ORIGINS = [
   "https://lenodrips-create.github.io",
+  "https://lennonh.com",
+  "https://www.lennonh.com",
+  "https://larpsimulator.com",
+  "https://www.larpsimulator.com",
   "http://localhost:8000",
   "http://127.0.0.1:8000",
 ];
