@@ -3,6 +3,8 @@
 
 const ALLOWED_ORIGINS = [
   "https://lenodrips-create.github.io",
+  "https://lennonh.com",
+  "https://www.lennonh.com",
   "http://localhost:8000",
   "http://127.0.0.1:8000",
 ];
